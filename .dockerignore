@@ -1,0 +1,39 @@
+# GIT
+.git
+.github
+
+# EDITOR
+.vscode
+.idea
+*.code-workspace
+
+# ENVIRONMENT
+.env
+.env.*
+
+# DEPENDENCIES
+vendor/
+node_modules/
+
+# DATABASE LOKAL
+database/*.sqlite*
+
+# STORAGE LOKAL
+storage/app/public/
+storage/app/private/
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+
+# CACHE LARAVEL
+bootstrap/cache/*.php
+
+# ASSET DEVELOPMENT
+public/hot
+public/build
+public/storage
+
+# LOG
+*.log
+npm-debug.log*

@@ -1,0 +1,46 @@
+name: Migrasi Database Bawangku
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bawangku-database-migration
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Project
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, pdo_pgsql, zip, gd, bcmath
+          tools: composer:v2
+          coverage: none
+
+      - name: Install Composer Dependencies
+        run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: Jalankan Migration PostgreSQL
+        env:
+          APP_ENV: production
+          APP_DEBUG: false
+          DB_CONNECTION: pgsql
+          DB_URL: ${{ secrets.NEON_DIRECT_URL }}
+        run: |
+          if [ -z "$DB_URL" ]; then
+            echo "Secret database belum diisi."
+            exit 1
+          fi
+
+          php artisan config:clear
+          php artisan migrate --database=pgsql --force
+          php artisan migrate:status --database=pgsql
