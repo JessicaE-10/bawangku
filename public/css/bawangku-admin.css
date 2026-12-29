@@ -1,0 +1,101 @@
+/* ==========================================
+   TEMA ADMIN BAWANG GORENG BU ENNY
+   ========================================== */
+
+:root {
+    --bawangku-cream: #fbf7ed;
+    --bawangku-white: #fffdf8;
+    --bawangku-brown: #38251e;
+    --bawangku-border: #e8dfce;
+    --bawangku-gold-soft: #faebcc;
+}
+
+/* BACKGROUND WEBSITE */
+
+.fi-body {
+    background-color: var(--bawangku-cream);
+}
+
+/* SIDEBAR DAN TOPBAR */
+
+.fi-sidebar,
+.fi-sidebar-header,
+.fi-topbar {
+    background-color: var(--bawangku-white);
+}
+
+/* MENU SIDEBAR AKTIF */
+
+.fi-sidebar-item.fi-active .fi-sidebar-item-btn,
+.fi-sidebar-item-active .fi-sidebar-item-button {
+    background-color: var(--bawangku-gold-soft);
+}
+
+.fi-sidebar-item.fi-active .fi-sidebar-item-label {
+    color: #754919;
+    font-weight: 600;
+}
+
+/* BRAND WEBSITE */
+
+.fi-logo {
+    color: var(--bawangku-brown);
+    font-weight: 700;
+    letter-spacing: -.025em;
+}
+
+/* JUDUL HALAMAN */
+
+.fi-header-heading,
+.fi-simple-header-heading {
+    color: var(--bawangku-brown);
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 700;
+    letter-spacing: -.025em;
+}
+
+/* CARD, TABEL, DAN FORM LOGIN */
+
+.fi-section,
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat,
+.fi-simple-main {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 3px 14px rgba(56, 37, 30, .045);
+}
+
+/* CARD STATISTIK DASHBOARD */
+
+.fi-wi-stats-overview-stat {
+    border: 1px solid var(--bawangku-border);
+}
+
+/* TOMBOL */
+
+.fi-btn {
+    border-radius: 10px;
+}
+
+/* TAMPILAN CETAK LAPORAN */
+
+@media print {
+
+    .fi-sidebar,
+    .fi-topbar,
+    .fi-header-actions {
+        display: none !important;
+    }
+
+    .fi-body {
+        background-color: #ffffff !important;
+    }
+
+    .fi-main,
+    .fi-main-ctn {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+}
