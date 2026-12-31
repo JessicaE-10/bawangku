@@ -41,6 +41,10 @@ RUN apk add --no-cache git unzip
 
 COPY . .
 
+# MENGHAPUS CACHE KONFIGURASI LAMA
+
+RUN rm -f bootstrap/cache/config.php
+
 RUN mkdir -p \
     bootstrap/cache \
     storage/app/public \
