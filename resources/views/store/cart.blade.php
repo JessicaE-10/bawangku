@@ -54,9 +54,9 @@
                         <a class="mini-photo"
                            href="{{ route('store.show', $item) }}">
 
-                            @if($item->photo)
+                            @if($item->photo_url)
 
-                                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($item->photo) }}"
+                                <img src="{{ $item->photo_url }}"
                                      alt="{{ $item->name }}">
 
                             @else

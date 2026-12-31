@@ -5,10 +5,10 @@
 
         <a href="{{ route('store.show', $product) }}">
 
-            @if($product->photo)
+            @if($product->photo_url)
 
                 <img
-                    src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($product->photo) }}"
+                    src="{{ $product->photo_url }}"
                     alt="{{ $product->name }}"
                     loading="lazy"
                 >

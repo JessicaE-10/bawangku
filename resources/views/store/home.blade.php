@@ -60,10 +60,11 @@
                      alt="Bawang Goreng Bu Enny"
                      fetchpriority="high">
 
-            @elseif($featured->first()?->photo)
+            @elseif($featured->first()?->photo_url)
 
-                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($featured->first()->photo) }}"
-                     alt="{{ $featured->first()->name }}">
+                <img src="{{ $featured->first()->photo_url }}"
+                     alt="{{ $featured->first()->name }}"
+                     fetchpriority="high">
 
             @else
 

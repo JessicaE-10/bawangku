@@ -18,9 +18,9 @@
         {{-- FOTO PRODUK --}}
         <div class="detail-photo">
 
-            @if($product->photo)
+            @if($product->photo_url)
 
-                <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($product->photo) }}"
+                <img src="{{ $product->photo_url }}"
                      alt="{{ $product->name }}">
 
             @else

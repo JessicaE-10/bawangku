@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 
 class Product extends Model
 {
@@ -36,5 +37,25 @@ class Product extends Model
     public function orderDetails(): HasMany
     {
         return $this->hasMany(OrderDetail::class);
+    }
+
+    public function getPhotoUrlAttribute(): ?string
+    {
+        if (!$this->photo) {
+            return null;
+        }
+
+        if (str_starts_with($this->photo, 'http://') ||
+            str_starts_with($this->photo, 'https://')) {
+            return $this->photo;
+        }
+
+        if (str_starts_with($this->photo, 'images/')) {
+            return asset($this->photo);
+        }
+
+        return Storage::disk(
+            config('filesystems.product_disk', 'public')
+        )->url($this->photo);
     }
 }

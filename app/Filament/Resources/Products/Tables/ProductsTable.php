@@ -25,7 +25,7 @@ class ProductsTable
 
                 ImageColumn::make('photo')
                     ->label('Foto')
-                    ->disk('public')
+                    ->disk(config('filesystems.product_disk', 'public'))
                     ->visibility('public')
                     ->imageSize(64)
                     ->square(),

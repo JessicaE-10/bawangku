@@ -21,7 +21,7 @@ class ProductInfolist
 
                     ImageEntry::make('photo')
                         ->label('Foto Produk')
-                        ->disk('public')
+                        ->disk(config('filesystems.product_disk', 'public'))
                         ->visibility('public')
                         ->imageHeight(220)
                         ->placeholder('Belum ada foto')
